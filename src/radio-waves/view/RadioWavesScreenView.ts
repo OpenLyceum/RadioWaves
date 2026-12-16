@@ -18,6 +18,7 @@ import { PhetFont, PlayPauseButton, ResetAllButton, StepForwardButton } from "sc
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import { Checkbox, Panel } from "scenerystack/sun";
 import type { Tandem } from "scenerystack/tandem";
+import { Utterance } from "scenerystack/utterance-queue";
 import { FLAT_RESET_ALL_BUTTON_OPTIONS } from "../../common/RadioWavesButtonOptions.js";
 import { StringManager } from "../../i18n/StringManager.js";
 import RadioWavesColors from "../../RadioWavesColors.js";
@@ -150,6 +151,8 @@ export class RadioWavesScreenView extends ScreenView {
       }),
       {
         accessibleName: a11y.controls.electronPositionsStringProperty,
+        accessibleContextResponseChecked: a11y.responses.plotsShownStringProperty,
+        accessibleContextResponseUnchecked: a11y.responses.plotsHiddenStringProperty,
         checkboxColor: RadioWavesColors.foregroundColorProperty,
         checkboxColorBackground: RadioWavesColors.panelFillProperty,
       },
@@ -221,6 +224,25 @@ export class RadioWavesScreenView extends ScreenView {
         ],
       }),
     );
+
+    // ── Accessible context responses ──────────────────────────────────────────
+    const movementModeUtterance = new Utterance();
+    model.movementModeProperty.lazyLink((mode) => {
+      movementModeUtterance.alert =
+        mode === "oscillate"
+          ? a11y.responses.movementOscillateStringProperty
+          : a11y.responses.movementManualStringProperty;
+      this.addAccessibleContextResponse(movementModeUtterance);
+    });
+
+    const fieldDisplayedUtterance = new Utterance();
+    model.fieldDisplayedProperty.lazyLink((displayed) => {
+      fieldDisplayedUtterance.alert =
+        displayed === "radiated"
+          ? a11y.responses.fieldRadiatedStringProperty
+          : a11y.responses.fieldStaticStringProperty;
+      this.addAccessibleContextResponse(fieldDisplayedUtterance);
+    });
 
     // ── Frame wiring ──────────────────────────────────────────────────────────
     // Repaint the field whenever the source electron moves (each played frame, and on reset).

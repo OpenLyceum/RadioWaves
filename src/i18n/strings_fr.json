@@ -60,6 +60,14 @@
       "amplitude": "Amplitude de l'oscillateur",
       "amplitudeHelp": "Définissez l'amplitude de mouvement de l'électron émetteur.",
       "electronPositions": "Afficher les graphiques de position des électrons"
+    },
+    "responses": {
+      "movementManual": "Émetteur passé en mode manuel. Faites glisser l'électron vers le haut ou le bas.",
+      "movementOscillate": "L'émetteur oscille et rayonne des ondes électromagnétiques.",
+      "plotsShown": "Graphiques de position des électrons affichés.",
+      "plotsHidden": "Graphiques de position des électrons masqués.",
+      "fieldRadiated": "Affichage du champ électromagnétique rayonné.",
+      "fieldStatic": "Affichage du champ électrique statique en vue champ complet."
     }
   },
   "keyboardHelp": {

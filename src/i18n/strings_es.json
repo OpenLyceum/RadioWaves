@@ -60,6 +60,14 @@
       "amplitude": "Amplitud del oscilador",
       "amplitudeHelp": "Define qué tan lejos se mueve el electrón transmisor.",
       "electronPositions": "Mostrar gráficos de posición de electrones"
+    },
+    "responses": {
+      "movementManual": "Transmisor cambiado a control manual. Arrastra el electrón hacia arriba o hacia abajo.",
+      "movementOscillate": "El transmisor oscila e irradia ondas electromagnéticas.",
+      "plotsShown": "Gráficos de posición de los electrones mostrados.",
+      "plotsHidden": "Gráficos de posición de los electrones ocultos.",
+      "fieldRadiated": "Mostrando el campo electromagnético radiado.",
+      "fieldStatic": "Mostrando el campo eléctrico estático en vista de campo completo."
     }
   },
   "keyboardHelp": {

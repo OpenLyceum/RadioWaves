@@ -60,6 +60,14 @@
       "amplitude": "Oscillator amplitude",
       "amplitudeHelp": "Set how far the transmitting electron moves.",
       "electronPositions": "Show electron position plots"
+    },
+    "responses": {
+      "movementManual": "Transmitter switched to manual control. Drag the electron up or down.",
+      "movementOscillate": "Transmitter oscillating and radiating electromagnetic waves.",
+      "plotsShown": "Electron position plots shown.",
+      "plotsHidden": "Electron position plots hidden.",
+      "fieldRadiated": "Showing radiated electromagnetic field.",
+      "fieldStatic": "Showing static electric field in full field view."
     }
   },
   "keyboardHelp": {
