@@ -14,6 +14,7 @@ import {
   KeyboardHelpSection,
   KeyboardHelpSectionRow,
   SliderControlsKeyboardHelpSection,
+  TimeControlsKeyboardHelpSection,
   TwoColumnKeyboardHelpContent,
 } from "scenerystack/scenery-phet";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -45,7 +46,7 @@ export class RadioWavesKeyboardHelpContent extends TwoColumnKeyboardHelpContent 
 
     super(
       [new SliderControlsKeyboardHelpSection(), electron],
-      [new BasicActionsKeyboardHelpSection({ withCheckboxContent: true })],
+      [new TimeControlsKeyboardHelpSection(), new BasicActionsKeyboardHelpSection({ withCheckboxContent: true })],
     );
   }
 }
