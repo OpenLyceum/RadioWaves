@@ -8,14 +8,19 @@
  * so the landscape palette is centralized and theme-able; the node repaints when the palette changes.
  */
 
-import { Multilink } from "scenerystack/axon";
+import { Multilink, type TReadOnlyProperty } from "scenerystack/axon";
 import type { Bounds2 } from "scenerystack/dot";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
-import { CanvasNode } from "scenerystack/scenery";
+import { CanvasNode, type Color } from "scenerystack/scenery";
 import RadioWavesColors from "../../RadioWavesColors.js";
 import type { RadioWavesModel } from "../model/RadioWavesModel.js";
 
 type ModelPoint = { x: number; y: number };
+
+/** CSS for a scene colour at the given alpha. */
+function css(colorProperty: TReadOnlyProperty<Color>, alpha: number): string {
+  return colorProperty.value.withAlpha(alpha).toCSS();
+}
 
 export class BackgroundSceneNode extends CanvasNode {
   private readonly model: RadioWavesModel;
@@ -47,6 +52,15 @@ export class BackgroundSceneNode extends CanvasNode {
         RadioWavesColors.sceneReceiverBuildingProperty,
         RadioWavesColors.sceneAntennaArtFillProperty,
         RadioWavesColors.sceneAntennaArtHighlightProperty,
+        RadioWavesColors.sceneSunGlowInnerProperty,
+        RadioWavesColors.sceneSunGlowMidProperty,
+        RadioWavesColors.sceneSunGlowOuterProperty,
+        RadioWavesColors.sceneSunHaloProperty,
+        RadioWavesColors.sceneSunDiskCenterProperty,
+        RadioWavesColors.sceneSunDiskEdgeProperty,
+        RadioWavesColors.sceneCloudShadowProperty,
+        RadioWavesColors.sceneCloudShadeProperty,
+        RadioWavesColors.sceneCloudTopProperty,
       ],
       () => this.invalidatePaint(),
     );
@@ -96,9 +110,9 @@ export class BackgroundSceneNode extends CanvasNode {
 
     // Wide atmospheric glow
     const outerGlow = context.createRadialGradient(x, y, r, x, y, r * 4.5);
-    outerGlow.addColorStop(0, "rgba(255, 248, 160, 0.38)");
-    outerGlow.addColorStop(0.45, "rgba(255, 240, 130, 0.10)");
-    outerGlow.addColorStop(1, "rgba(255, 225, 90, 0)");
+    outerGlow.addColorStop(0, css(RadioWavesColors.sceneSunGlowInnerProperty, 0.38));
+    outerGlow.addColorStop(0.45, css(RadioWavesColors.sceneSunGlowMidProperty, 0.1));
+    outerGlow.addColorStop(1, css(RadioWavesColors.sceneSunGlowOuterProperty, 0));
     context.beginPath();
     context.arc(x, y, r * 4.5, 0, Math.PI * 2);
     context.fillStyle = outerGlow;
@@ -106,8 +120,8 @@ export class BackgroundSceneNode extends CanvasNode {
 
     // Inner corona / halo
     const halo = context.createRadialGradient(x, y, r * 0.85, x, y, r * 2.2);
-    halo.addColorStop(0, "rgba(255, 255, 210, 0.75)");
-    halo.addColorStop(1, "rgba(255, 248, 160, 0)");
+    halo.addColorStop(0, css(RadioWavesColors.sceneSunHaloProperty, 0.75));
+    halo.addColorStop(1, css(RadioWavesColors.sceneSunGlowInnerProperty, 0));
     context.beginPath();
     context.arc(x, y, r * 2.2, 0, Math.PI * 2);
     context.fillStyle = halo;
@@ -115,8 +129,8 @@ export class BackgroundSceneNode extends CanvasNode {
 
     // Sun disk with subtle centre highlight
     const disk = context.createRadialGradient(x - r * 0.28, y - r * 0.28, 0, x, y, r);
-    disk.addColorStop(0, "#fffbcc");
-    disk.addColorStop(1, "#ffdd44");
+    disk.addColorStop(0, RadioWavesColors.sceneSunDiskCenterProperty.value.toCSS());
+    disk.addColorStop(1, RadioWavesColors.sceneSunDiskEdgeProperty.value.toCSS());
     context.beginPath();
     context.arc(x, y, r, 0, Math.PI * 2);
     context.fillStyle = disk;
@@ -129,7 +143,7 @@ export class BackgroundSceneNode extends CanvasNode {
     // Soft translucent shadow cast below the cloud
     context.beginPath();
     context.ellipse(x + size * 0.48, y + size * 0.42, size * 0.6, size * 0.12, 0, 0, Math.PI * 2);
-    context.fillStyle = `rgba(65, 90, 130, ${0.17 * opacity})`;
+    context.fillStyle = css(RadioWavesColors.sceneCloudShadowProperty, 0.17 * opacity);
     context.fill();
 
     // Shading lobes at the base — give the cloud body and volumetric depth
@@ -140,7 +154,7 @@ export class BackgroundSceneNode extends CanvasNode {
     ]) {
       context.beginPath();
       context.arc(x + dx * size, y + dy * size, r * size, 0, Math.PI * 2);
-      context.fillStyle = `rgba(195, 212, 235, ${0.78 * opacity})`;
+      context.fillStyle = css(RadioWavesColors.sceneCloudShadeProperty, 0.78 * opacity);
       context.fill();
     }
 
@@ -154,7 +168,7 @@ export class BackgroundSceneNode extends CanvasNode {
     ]) {
       context.beginPath();
       context.arc(x + dx * size, y + dy * size, r * size, 0, Math.PI * 2);
-      context.fillStyle = `rgba(255, 255, 255, ${0.94 * opacity})`;
+      context.fillStyle = css(RadioWavesColors.sceneCloudTopProperty, 0.94 * opacity);
       context.fill();
     }
 

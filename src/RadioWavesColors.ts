@@ -144,6 +144,51 @@ const RadioWavesColors = {
     default: "#e7ecef",
     projector: "#e7ecef",
   }),
+  /** Sun: inner edge of the atmospheric glow, and the halo's outer edge. Alpha is applied where it is painted. */
+  sceneSunGlowInnerProperty: new ProfileColorProperty(RadioWavesNamespace, "sceneSunGlowInner", {
+    default: "#fff8a0",
+    projector: "#fff8a0",
+  }),
+  /** Sun: middle of the atmospheric glow. Alpha is applied where it is painted. */
+  sceneSunGlowMidProperty: new ProfileColorProperty(RadioWavesNamespace, "sceneSunGlowMid", {
+    default: "#fff082",
+    projector: "#fff082",
+  }),
+  /** Sun: outer edge of the atmospheric glow (drawn fully transparent). Alpha is applied where it is painted. */
+  sceneSunGlowOuterProperty: new ProfileColorProperty(RadioWavesNamespace, "sceneSunGlowOuter", {
+    default: "#ffe15a",
+    projector: "#ffe15a",
+  }),
+  /** Sun: inner corona. Alpha is applied where it is painted. */
+  sceneSunHaloProperty: new ProfileColorProperty(RadioWavesNamespace, "sceneSunHalo", {
+    default: "#ffffd2",
+    projector: "#ffffd2",
+  }),
+  /** Sun disk highlight. Alpha is applied where it is painted. */
+  sceneSunDiskCenterProperty: new ProfileColorProperty(RadioWavesNamespace, "sceneSunDiskCenter", {
+    default: "#fffbcc",
+    projector: "#fffbcc",
+  }),
+  /** Sun disk edge. Alpha is applied where it is painted. */
+  sceneSunDiskEdgeProperty: new ProfileColorProperty(RadioWavesNamespace, "sceneSunDiskEdge", {
+    default: "#ffdd44",
+    projector: "#ffdd44",
+  }),
+  /** Cloud: translucent shadow below each cloud. Alpha is applied where it is painted. */
+  sceneCloudShadowProperty: new ProfileColorProperty(RadioWavesNamespace, "sceneCloudShadow", {
+    default: "#415a82",
+    projector: "#415a82",
+  }),
+  /** Cloud: shaded lobes at the base. Alpha is applied where it is painted. */
+  sceneCloudShadeProperty: new ProfileColorProperty(RadioWavesNamespace, "sceneCloudShade", {
+    default: "#c3d4eb",
+    projector: "#c3d4eb",
+  }),
+  /** Cloud: sunlit tops. Alpha is applied where it is painted. */
+  sceneCloudTopProperty: new ProfileColorProperty(RadioWavesNamespace, "sceneCloudTop", {
+    default: "#ffffff",
+    projector: "#ffffff",
+  }),
 
   // Fleet-standard aliases for shared Panel + ButtonOptions modules.
   panelBackgroundColorProperty: new ProfileColorProperty(RadioWavesNamespace, "panelBackground", {

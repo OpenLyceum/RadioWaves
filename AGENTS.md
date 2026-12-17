@@ -47,7 +47,7 @@ JSON, via `StringManager.getA11yStrings()`.
 
 ## Compliance carve-outs
 
-- **Hardcoded colors:** canvas gradient stops in `BackgroundSceneNode.ts` (sun/sky art) — procedural scene painting via Canvas 2D `createRadialGradient`, not `ProfileColorProperty` UI chrome.
+None. This sim follows the template, the compliance audit and the skill probes without approved deviations.
 
 ## Testing
 
