@@ -8,6 +8,7 @@
 
 import type { ReadOnlyProperty } from "scenerystack";
 import type { Vector2 } from "scenerystack/dot";
+import { Shape } from "scenerystack/kite";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
 import { Circle, Node, RichDragListener } from "scenerystack/scenery";
 import { StringManager } from "../../i18n/StringManager.js";
@@ -35,6 +36,7 @@ export class ElectronNode extends Node {
             cursor: "pointer",
             tagName: "div",
             focusable: true,
+            focusHighlight: Shape.circle(0, 0, RADIUS + 5),
             accessibleName: a11y.controls.transmitterElectronNameStringProperty,
             accessibleHelpText: a11y.controls.transmitterElectronHelpStringProperty,
           }
