@@ -27,48 +27,15 @@
     "radiated": "Campo radiado",
     "static": "Campo estático"
   },
-  "electronPositions": "Posiciones de los electrones",
   "plots": {
     "transmitter": "Posición del electrón transmisor",
     "receiver": "Posición del electrón receptor",
-    "time": "Tiempo"
+    "time": "Tiempo",
+    "electronPositions": "Posiciones de los electrones"
   },
   "legend": {
     "title": "Leyenda",
     "electron": "Electrón"
-  },
-  "a11y": {
-    "screenSummary": {
-      "playArea": "El área de juego muestra una antena transmisora cuyo electrón oscila, irradiando una onda electromagnética hacia una antena receptora. El campo se visualiza entre ellas, con gráficas de osciloscopio del movimiento de cada electrón.",
-      "controlArea": "Los controles mueven el electrón transmisor manualmente o lo hacen oscilar a una frecuencia y amplitud elegidas, seleccionan el modo de visualización del campo y lo que representa, muestran las gráficas de posición de los electrones, y reproducen o pausan la simulación. Un botón Restablecer todo devuelve la simulación a su estado inicial.",
-      "interactionHint": "Haz oscilar el electrón transmisor y observa cómo la onda electromagnética viaja hacia la antena receptora."
-    },
-    "currentDetails": "El transmisor está ajustado a la frecuencia {{frequency}} y la amplitud {{amplitude}}.",
-    "controls": {
-      "transmitterElectronName": "Electrón transmisor",
-      "transmitterElectronHelp": "Arrastra hacia arriba o abajo para mover el electrón transmisor a mano.",
-      "movementMode": "Modo de movimiento del transmisor",
-      "fieldDisplay": "Modo de visualización del campo",
-      "fieldSense": "Sentido del campo",
-      "fieldDisplayed": "Campo mostrado",
-      "playPauseStart": "Reproducir",
-      "playPauseEnd": "Pausa",
-      "stepForward": "Avanzar un paso",
-      "resetAll": "Restablecer todo",
-      "frequency": "Frecuencia del oscilador",
-      "frequencyHelp": "Define qué tan rápido oscila el electrón transmisor.",
-      "amplitude": "Amplitud del oscilador",
-      "amplitudeHelp": "Define qué tan lejos se mueve el electrón transmisor.",
-      "electronPositions": "Mostrar gráficos de posición de electrones"
-    },
-    "responses": {
-      "movementManual": "Transmisor cambiado a control manual. Arrastra el electrón hacia arriba o hacia abajo.",
-      "movementOscillate": "El transmisor oscila e irradia ondas electromagnéticas.",
-      "plotsShown": "Gráficos de posición de los electrones mostrados.",
-      "plotsHidden": "Gráficos de posición de los electrones ocultos.",
-      "fieldRadiated": "Mostrando el campo electromagnético radiado.",
-      "fieldStatic": "Mostrando el campo eléctrico estático en vista de campo completo."
-    }
   },
   "keyboardHelp": {
     "electronHeading": "Electrón transmisor",
@@ -76,6 +43,41 @@
     "moveDescription": "Mueve el electrón transmisor hacia arriba o hacia abajo.",
     "moveSlower": "Mover en pasos más pequeños",
     "moveSlowerDescription": "Mantén Mayús para mover el electrón en pasos más pequeños."
+  },
+  "a11y": {
+    "radioWaves": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra una antena transmisora cuyo electrón oscila, irradiando una onda electromagnética hacia una antena receptora. El campo se visualiza entre ellas, con gráficas de osciloscopio del movimiento de cada electrón.",
+        "controlArea": "Los controles mueven el electrón transmisor manualmente o lo hacen oscilar a una frecuencia y amplitud elegidas, seleccionan el modo de visualización del campo y lo que representa, muestran las gráficas de posición de los electrones, y reproducen o pausan la simulación. Un botón Restablecer todo devuelve la simulación a su estado inicial.",
+        "interactionHint": "Haz oscilar el electrón transmisor y observa cómo la onda electromagnética viaja hacia la antena receptora."
+      },
+      "currentDetails": "El transmisor está ajustado a la frecuencia {{frequency}} y la amplitud {{amplitude}}.",
+      "controls": {
+        "transmitterElectronName": "Electrón transmisor",
+        "transmitterElectronHelp": "Arrastra hacia arriba o abajo para mover el electrón transmisor a mano.",
+        "movementMode": "Modo de movimiento del transmisor",
+        "fieldDisplay": "Modo de visualización del campo",
+        "fieldSense": "Sentido del campo",
+        "fieldDisplayed": "Campo mostrado",
+        "playPauseStart": "Reproducir",
+        "playPauseEnd": "Pausa",
+        "stepForward": "Avanzar un paso",
+        "resetAll": "Restablecer todo",
+        "frequency": "Frecuencia del oscilador",
+        "frequencyHelp": "Define qué tan rápido oscila el electrón transmisor.",
+        "amplitude": "Amplitud del oscilador",
+        "amplitudeHelp": "Define qué tan lejos se mueve el electrón transmisor.",
+        "electronPositions": "Mostrar gráficos de posición de electrones"
+      },
+      "responses": {
+        "movementManual": "Transmisor cambiado a control manual. Arrastra el electrón hacia arriba o hacia abajo.",
+        "movementOscillate": "El transmisor oscila e irradia ondas electromagnéticas.",
+        "plotsShown": "Gráficos de posición de los electrones mostrados.",
+        "plotsHidden": "Gráficos de posición de los electrones ocultos.",
+        "fieldRadiated": "Mostrando el campo electromagnético radiado.",
+        "fieldStatic": "Mostrando el campo eléctrico estático en vista de campo completo."
+      }
+    }
   },
   "preferences": {
     "title": "Simulación",

@@ -29,7 +29,7 @@ export class ElectronNode extends Node {
     options: ElectronNodeOptions = {},
   ) {
     const draggable = options.onDrag !== undefined;
-    const a11y = StringManager.getInstance().getA11yStrings();
+    const a11y = StringManager.getInstance().getRadioWavesA11yStrings();
     super(
       draggable
         ? {

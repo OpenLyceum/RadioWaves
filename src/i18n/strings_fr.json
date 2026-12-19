@@ -27,48 +27,15 @@
     "radiated": "Champ rayonné",
     "static": "Champ statique"
   },
-  "electronPositions": "Positions des électrons",
   "plots": {
     "transmitter": "Position de l'électron émetteur",
     "receiver": "Position de l'électron récepteur",
-    "time": "Temps"
+    "time": "Temps",
+    "electronPositions": "Positions des électrons"
   },
   "legend": {
     "title": "Légende",
     "electron": "Électron"
-  },
-  "a11y": {
-    "screenSummary": {
-      "playArea": "La zone de jeu montre une antenne émettrice dont l'électron oscille, rayonnant une onde électromagnétique vers une antenne réceptrice. Le champ est visualisé entre elles, avec des tracés d'oscilloscope du mouvement de chaque électron.",
-      "controlArea": "Les commandes déplacent l'électron émetteur manuellement ou le font osciller à une fréquence et une amplitude choisies, sélectionnent le mode d'affichage du champ et ce qu'il représente, affichent les tracés de position des électrons, et lisent ou mettent en pause la simulation. Un bouton Tout réinitialiser ramène la simulation à son état initial.",
-      "interactionHint": "Faites osciller l'électron émetteur et observez l'onde électromagnétique se propager vers l'antenne réceptrice."
-    },
-    "currentDetails": "L'émetteur est réglé à la fréquence {{frequency}} et à l'amplitude {{amplitude}}.",
-    "controls": {
-      "transmitterElectronName": "Électron émetteur",
-      "transmitterElectronHelp": "Faites glisser vers le haut ou le bas pour déplacer l'électron émetteur à la main.",
-      "movementMode": "Mode de mouvement de l'émetteur",
-      "fieldDisplay": "Mode d'affichage du champ",
-      "fieldSense": "Sens du champ",
-      "fieldDisplayed": "Champ affiché",
-      "playPauseStart": "Lecture",
-      "playPauseEnd": "Pause",
-      "stepForward": "Avancer d'un pas",
-      "resetAll": "Tout réinitialiser",
-      "frequency": "Fréquence de l'oscillateur",
-      "frequencyHelp": "Définissez la vitesse d'oscillation de l'électron émetteur.",
-      "amplitude": "Amplitude de l'oscillateur",
-      "amplitudeHelp": "Définissez l'amplitude de mouvement de l'électron émetteur.",
-      "electronPositions": "Afficher les graphiques de position des électrons"
-    },
-    "responses": {
-      "movementManual": "Émetteur passé en mode manuel. Faites glisser l'électron vers le haut ou le bas.",
-      "movementOscillate": "L'émetteur oscille et rayonne des ondes électromagnétiques.",
-      "plotsShown": "Graphiques de position des électrons affichés.",
-      "plotsHidden": "Graphiques de position des électrons masqués.",
-      "fieldRadiated": "Affichage du champ électromagnétique rayonné.",
-      "fieldStatic": "Affichage du champ électrique statique en vue champ complet."
-    }
   },
   "keyboardHelp": {
     "electronHeading": "Électron émetteur",
@@ -76,6 +43,41 @@
     "moveDescription": "Déplacez l'électron émetteur vers le haut ou le bas.",
     "moveSlower": "Déplacer par plus petits pas",
     "moveSlowerDescription": "Maintenez Maj pour déplacer l'électron par plus petits pas."
+  },
+  "a11y": {
+    "radioWaves": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre une antenne émettrice dont l'électron oscille, rayonnant une onde électromagnétique vers une antenne réceptrice. Le champ est visualisé entre elles, avec des tracés d'oscilloscope du mouvement de chaque électron.",
+        "controlArea": "Les commandes déplacent l'électron émetteur manuellement ou le font osciller à une fréquence et une amplitude choisies, sélectionnent le mode d'affichage du champ et ce qu'il représente, affichent les tracés de position des électrons, et lisent ou mettent en pause la simulation. Un bouton Tout réinitialiser ramène la simulation à son état initial.",
+        "interactionHint": "Faites osciller l'électron émetteur et observez l'onde électromagnétique se propager vers l'antenne réceptrice."
+      },
+      "currentDetails": "L'émetteur est réglé à la fréquence {{frequency}} et à l'amplitude {{amplitude}}.",
+      "controls": {
+        "transmitterElectronName": "Électron émetteur",
+        "transmitterElectronHelp": "Faites glisser vers le haut ou le bas pour déplacer l'électron émetteur à la main.",
+        "movementMode": "Mode de mouvement de l'émetteur",
+        "fieldDisplay": "Mode d'affichage du champ",
+        "fieldSense": "Sens du champ",
+        "fieldDisplayed": "Champ affiché",
+        "playPauseStart": "Lecture",
+        "playPauseEnd": "Pause",
+        "stepForward": "Avancer d'un pas",
+        "resetAll": "Tout réinitialiser",
+        "frequency": "Fréquence de l'oscillateur",
+        "frequencyHelp": "Définissez la vitesse d'oscillation de l'électron émetteur.",
+        "amplitude": "Amplitude de l'oscillateur",
+        "amplitudeHelp": "Définissez l'amplitude de mouvement de l'électron émetteur.",
+        "electronPositions": "Afficher les graphiques de position des électrons"
+      },
+      "responses": {
+        "movementManual": "Émetteur passé en mode manuel. Faites glisser l'électron vers le haut ou le bas.",
+        "movementOscillate": "L'émetteur oscille et rayonne des ondes électromagnétiques.",
+        "plotsShown": "Graphiques de position des électrons affichés.",
+        "plotsHidden": "Graphiques de position des électrons masqués.",
+        "fieldRadiated": "Affichage du champ électromagnétique rayonné.",
+        "fieldStatic": "Affichage du champ électrique statique en vue champ complet."
+      }
+    }
   },
   "preferences": {
     "title": "Simulation",

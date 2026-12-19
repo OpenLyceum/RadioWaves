@@ -123,7 +123,7 @@ export class RadioWavesScreenView extends ScreenView {
     });
 
     // ── Bottom controls ───────────────────────────────────────────────────────
-    const a11y = StringManager.getInstance().getA11yStrings();
+    const a11y = StringManager.getInstance().getRadioWavesA11yStrings();
     const playPauseButton = new PlayPauseButton(model.timer.isPlayingProperty, {
       radius: PLAY_BUTTON_RADIUS,
       startPlayingAccessibleName: a11y.controls.playPauseStartStringProperty,
@@ -145,7 +145,7 @@ export class RadioWavesScreenView extends ScreenView {
 
     const electronPositionsCheckbox = new Checkbox(
       model.showPositionPlotsProperty,
-      new Text(StringManager.getInstance().getElectronPositionsStringProperty(), {
+      new Text(StringManager.getInstance().getPlotStrings().electronPositionsStringProperty, {
         font: CHECKBOX_FONT,
         fill: RadioWavesColors.foregroundColorProperty,
       }),
