@@ -43,7 +43,7 @@ Follows the shared [OpenLyceum accessibility convention](https://github.com/Open
 `RadioWavesScreenView` registers `RadioWavesScreenSummaryContent` (live current-details:
 transmitter frequency + amplitude) via the `screenSummaryContent` super-option, and orders the
 PDOM through a wrapper `Node`. A11y strings live under the top-level `a11y` key in each locale
-JSON, via `StringManager.getA11yStrings()`.
+JSON, nested per screen (`a11y.radioWaves`), via `StringManager.getRadioWavesA11yStrings()`.
 
 ## Compliance carve-outs
 

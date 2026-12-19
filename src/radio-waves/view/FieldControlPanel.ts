@@ -30,7 +30,7 @@ export class FieldControlPanel extends Panel {
     const displayStrings = stringManager.getFieldDisplayTypeStrings();
     const senseStrings = stringManager.getFieldSenseStrings();
     const displayedStrings = stringManager.getFieldDisplayedStrings();
-    const a11y = stringManager.getA11yStrings();
+    const a11y = stringManager.getRadioWavesA11yStrings();
 
     const header = (text: ReadOnlyProperty<string>): Text =>
       new Text(text, { font: HEADER_FONT, fill: RadioWavesColors.foregroundColorProperty });

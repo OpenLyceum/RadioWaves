@@ -32,7 +32,7 @@ const NUMBER_DECIMAL_PLACES = 0;
 export class TransmitterMovementPanel extends Panel {
   public constructor(model: RadioWavesModel) {
     const strings = StringManager.getInstance().getTransmitterMovementStrings();
-    const a11y = StringManager.getInstance().getA11yStrings();
+    const a11y = StringManager.getInstance().getRadioWavesA11yStrings();
 
     const header = new Text(strings.titleStringProperty, {
       font: TITLE_FONT,

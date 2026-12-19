@@ -27,48 +27,15 @@
     "radiated": "Radiated Field",
     "static": "Static Field"
   },
-  "electronPositions": "Electron Positions",
   "plots": {
     "transmitter": "Transmitter Electron Position",
     "receiver": "Receiver Electron Position",
-    "time": "Time"
+    "time": "Time",
+    "electronPositions": "Electron Positions"
   },
   "legend": {
     "title": "Legend",
     "electron": "Electron"
-  },
-  "a11y": {
-    "screenSummary": {
-      "playArea": "The play area shows a transmitting antenna whose electron oscillates, radiating an electromagnetic wave toward a receiving antenna. The field is visualized between them, with oscilloscope plots of each electron's motion.",
-      "controlArea": "The controls move the transmitter electron manually or oscillate it at a chosen frequency and amplitude, select the field display mode and what the field represents, show the electron-position plots, and play or pause the simulation. A Reset All button returns the simulation to its starting state.",
-      "interactionHint": "Oscillate the transmitter electron and watch the electromagnetic wave travel to the receiving antenna."
-    },
-    "currentDetails": "The transmitter is set to frequency {{frequency}} and amplitude {{amplitude}}.",
-    "controls": {
-      "transmitterElectronName": "Transmitter electron",
-      "transmitterElectronHelp": "Drag up or down to move the transmitting electron by hand.",
-      "movementMode": "Transmitter movement mode",
-      "fieldDisplay": "Field display mode",
-      "fieldSense": "Field sense",
-      "fieldDisplayed": "Field displayed",
-      "playPauseStart": "Play",
-      "playPauseEnd": "Pause",
-      "stepForward": "Step forward",
-      "resetAll": "Reset All",
-      "frequency": "Oscillator frequency",
-      "frequencyHelp": "Set how fast the transmitting electron oscillates.",
-      "amplitude": "Oscillator amplitude",
-      "amplitudeHelp": "Set how far the transmitting electron moves.",
-      "electronPositions": "Show electron position plots"
-    },
-    "responses": {
-      "movementManual": "Transmitter switched to manual control. Drag the electron up or down.",
-      "movementOscillate": "Transmitter oscillating and radiating electromagnetic waves.",
-      "plotsShown": "Electron position plots shown.",
-      "plotsHidden": "Electron position plots hidden.",
-      "fieldRadiated": "Showing radiated electromagnetic field.",
-      "fieldStatic": "Showing static electric field in full field view."
-    }
   },
   "keyboardHelp": {
     "electronHeading": "Transmitter electron",
@@ -76,6 +43,41 @@
     "moveDescription": "Move the transmitting electron up or down.",
     "moveSlower": "Move in smaller steps",
     "moveSlowerDescription": "Hold Shift to move the electron in smaller steps."
+  },
+  "a11y": {
+    "radioWaves": {
+      "screenSummary": {
+        "playArea": "The play area shows a transmitting antenna whose electron oscillates, radiating an electromagnetic wave toward a receiving antenna. The field is visualized between them, with oscilloscope plots of each electron's motion.",
+        "controlArea": "The controls move the transmitter electron manually or oscillate it at a chosen frequency and amplitude, select the field display mode and what the field represents, show the electron-position plots, and play or pause the simulation. A Reset All button returns the simulation to its starting state.",
+        "interactionHint": "Oscillate the transmitter electron and watch the electromagnetic wave travel to the receiving antenna."
+      },
+      "currentDetails": "The transmitter is set to frequency {{frequency}} and amplitude {{amplitude}}.",
+      "controls": {
+        "transmitterElectronName": "Transmitter electron",
+        "transmitterElectronHelp": "Drag up or down to move the transmitting electron by hand.",
+        "movementMode": "Transmitter movement mode",
+        "fieldDisplay": "Field display mode",
+        "fieldSense": "Field sense",
+        "fieldDisplayed": "Field displayed",
+        "playPauseStart": "Play",
+        "playPauseEnd": "Pause",
+        "stepForward": "Step forward",
+        "resetAll": "Reset All",
+        "frequency": "Oscillator frequency",
+        "frequencyHelp": "Set how fast the transmitting electron oscillates.",
+        "amplitude": "Oscillator amplitude",
+        "amplitudeHelp": "Set how far the transmitting electron moves.",
+        "electronPositions": "Show electron position plots"
+      },
+      "responses": {
+        "movementManual": "Transmitter switched to manual control. Drag the electron up or down.",
+        "movementOscillate": "Transmitter oscillating and radiating electromagnetic waves.",
+        "plotsShown": "Electron position plots shown.",
+        "plotsHidden": "Electron position plots hidden.",
+        "fieldRadiated": "Showing radiated electromagnetic field.",
+        "fieldStatic": "Showing static electric field in full field view."
+      }
+    }
   },
   "preferences": {
     "title": "Simulation",

@@ -18,7 +18,7 @@ import type { RadioWavesModel } from "../model/RadioWavesModel.js";
 
 export class RadioWavesScreenSummaryContent extends ScreenSummaryContent {
   public constructor(model: RadioWavesModel) {
-    const a11y = StringManager.getInstance().getA11yStrings();
+    const a11y = StringManager.getInstance().getRadioWavesA11yStrings();
 
     const currentDetailsProperty = new DerivedProperty(
       [a11y.currentDetailsStringProperty, model.frequencyProperty, model.amplitudeProperty],
