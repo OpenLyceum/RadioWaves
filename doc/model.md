@@ -1,90 +1,64 @@
-# Model - Radio Waves
+# Radio Waves — Model
 
-This document describes the model (the underlying physics, math, and behavior) for the simulation,
-in terms appropriate for an educator. It is the companion to
-[implementation-notes.md](./implementation-notes.md), which targets developers.
+See the [implementation notes](implementation-notes.md) for the history buffers, timing and display conventions.
 
 ## Overview
 
-The simulation shows how **accelerating electric charges produce propagating electromagnetic
-disturbances**. A student wiggles the electron in a **transmitting antenna** (by hand or with a
-sinusoidal drive). The changing motion creates a **radiated field** that travels outward at a
-finite speed and, after a delay, drives the electron in a distant **receiving antenna**. Optional
-field displays, oscilloscope traces, and static-vs-radiated toggles connect charge motion, field
-propagation, and reception.
-
-The pedagogical emphasis is qualitative: **radiation comes from acceleration**, not from constant
-velocity or mere presence of charge, and effects arrive at distant points only after a **retarded
-time** — not instantaneously.
-
-Key ideas a student should take away:
-
-- Shaking the transmitter electron sends a disturbance that propagates outward; the receiver
-  responds only after the wave has had time to travel the separation distance.
-- The **radiated** field depends on the source's **transverse acceleration** at the retarded
-  time; the **static** (near) field follows a Coulomb-like 1/r² falloff from the charge's
-  instantaneous position.
-- Constant-speed motion of the charge produces little radiated field compared with oscillation
-  or abrupt acceleration.
+The screen opens in manual mode with playback running. Move the transmitting electron
+vertically or switch to oscillation. The radiated curve and arrows initially show the
+force convention for an electron. Compare the delayed receiving motion with the source
+on the optional position plots. Both plots use the same vertical scale.
 
 ## Quantities and units
 
-The model uses **scaled simulation units** (world roughly 1000 × 700) chosen for clear
-visualization, not calibrated SI magnitudes.
+The 1,000 × 700 model rectangle uses scaled distances, with y increasing downward.
+The transmitter rests at (108, 345). Its rod extends 100 units above and 250 below rest.
 
-| Quantity | Symbol | Notes |
-|---|---|---|
-| Transmitter electron position | y_T(t) | Vertical motion along the transmitting antenna |
-| Receiver electron position | y_R(t) | Driven by the arriving field at the receiving antenna |
-| Field sample | **E** | Vector field on a lattice between the antennas |
-| Propagation speed | c | Constant; maps distance to retarded-time index in the history buffers |
-| Drive frequency | f | Sinusoidal mode: slider 0–200 (scaled internally) |
-| Drive amplitude | A | Sinusoidal mode: slider 0–100 |
+| Quantity | Range or setting |
+|---|---|
+| Frequency control | 0–200, initially 100. Divide by 5,000 for cycles per model second |
+| Amplitude A | 0–100 distance units, initially 50 |
+| One step | 0.375 model seconds |
+| Propagation | 6 distance units per step, equivalent to 16 per model second |
 
-## Governing equations
+## Source and propagation
 
-**Retarded response.** A disturbance created at the source at time t arrives at a point a
-distance d away after delay d/c. The receiver electron at time t therefore responds to the
-source's state at the **retarded** time t − d/c, not the present state.
+In oscillation mode the vertical displacement is A sin(2πft). Its acceleration is
+−(2πf)² A sin(2πft). Manual motion instead uses differences of successive y samples
+over a ten-sample history, median filters the first differences over three entries,
+then averages second differences. This gives a smoothed signal in step units.
 
-**Radiated field (pedagogical model).** The dynamic field at a field point is built from the
-source electron's **acceleration history**, indexed by distance from the emission point, with
-direction perpendicular to the line of sight (matching the "wiggle in the antenna" picture). This
-is a tuned visualization of radiation, not a full Maxwell/Liénard–Wiechert solution.
+For a point at distance d from the **rest** position, the radiated display looks up a
+past acceleration and position at the integer distance index ⌊d⌋. For steady
+oscillation the delay is approximately d/16 model seconds. The vector is perpendicular
+to the line from the sampled past position to the observation point. Its magnitude is
 
-**Static field.** Separately, a 1/r² Coulomb-like field from the charge's current position can be
-shown (near-field / "frozen" picture).
+```text
+1000 |a_delayed| · (|x − x_rest| / d) / √d
+```
 
-**Receiver motion.** Each step the receiving electron is reset to its rest position on the
-antenna, then displaced to mirror the source's retarded vertical position (scaled for visibility).
-If the field has not yet reached the receiver, it stays at rest.
+The angular factor suppresses radiation along the antenna. Static mode uses the
+**current** position instead, with magnitude 50,000/r² at nonzero separation r.
+It selects the full arrow grid. Radiated mode also offers a curve along the rest
+height, a curve with vertical arrows, or no field display. Switching from force to
+electric field reverses the arrows and changes the curve colour. The curve itself
+keeps the force sign.
 
-## Field display modes
+## Receiving antenna
 
-Students can visualize:
-
-- **Curve with vectors** or **curve only** — field along a horizontal slice
-- **Full field** — arrow grid (most computationally expensive)
-- **None**
-- **Radiated** vs **static** field contribution
-- **Force on electron** vs **electric field** arrow convention
-
-Oscilloscope-style plots show transmitter and receiver electron position versus time.
+Each step first places the receiver at rest. When the source history contains a recent
+signal, the receiver takes 0.4 times a delayed transmitter displacement, constrained
+to its own rod. This is a scaled replay of position. It does not integrate the
+displayed force, and hiding the field or choosing static mode leaves reception unchanged.
 
 ## Simplifications and assumptions
 
-- **"Hollywood physics"** — off-axis falloff, scaling constants, and history indexing are
-  calibrated to match the look and feel of the PhET/HTML5 original, not derived from full
-  electrodynamics.
-- **2-D schematic** — straight wire antennas, point electrons, no magnetic field display.
-- **No medium absorption** beyond geometric weakening in the tuned formulas.
-- **Manual drag** uses a separate short history and median filtering for estimated velocity/
-  acceleration while dragging; sinusoidal mode applies frequency/amplitude changes at
-  phase-appropriate moments to avoid glitches.
+The finite history, off-axis factor and inverse-square-root attenuation are chosen
+for visibility. The schematic omits magnetic fields, absorption, circuit response
+and feedback from the receiver. The receiver samples farther away than the drawn rod
+spacing, so the visible spacing cannot predict its exact delay.
 
 ## References
 
-- Radiation from accelerating charges, intermediate E&M texts (e.g. Griffiths, *Introduction to
-  Electrodynamics*, Ch. 11).
-- PhET / Open Source Physics lineage: *Radio Waves & Electromagnetic Fields* (Rice University,
-  GNU AGPL) — HTML5/PIXI original rebuilt here in SceneryStack.
+- PhET Interactive Simulations, *Radio Waves & Electromagnetic Fields*, and its legacy
+  PIXI.js/Backbone port, for the motion strategies and scaled field display.
