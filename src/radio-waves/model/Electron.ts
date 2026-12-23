@@ -41,9 +41,7 @@ export class Electron {
   public readonly maxAccelerationHistory: Vector2[] = [];
   public readonly movementStrategyHistory: (MovementMode | undefined)[] = [];
 
-  // Pending frequency/amplitude changes, applied at a phase-appropriate moment.
-  private changeFreq = false;
-  private newFreq = 0;
+  // Pending amplitude change, applied as the electron crosses its rest position.
   private changeAmplitude = false;
   private newAmplitude = 0;
 
@@ -83,28 +81,18 @@ export class Electron {
       this.recordPosition(this.position);
     }
 
-    // Apply pending frequency/amplitude changes only while oscillating.
-    if (this.movementStrategy.mode === "oscillate") {
+    // Apply an amplitude change only as the oscillating electron crosses its rest position.
+    if (this.changeAmplitude && this.movementStrategy.mode === "oscillate") {
       const ms = this.movementStrategy as SinusoidalMovementStrategy;
-
-      if (this.changeFreq) {
-        // Keep the wave in phase across a frequency change.
-        if (this.newFreq !== 0) {
-          const phi = ms.getRunningTime() * (ms.getFrequency() / this.newFreq - 1);
-          ms.setRunningTime(ms.getRunningTime() + phi);
+      const crossedRest =
+        (this.previousPosition.y - this.startPosition.y) * (this.position.y - this.startPosition.y) <= 0;
+      if (crossedRest) {
+        if (ms.getAmplitude() === 0) {
+          // At zero amplitude every phase looks like a rest crossing, so start from a real one.
+          ms.setPhase(0);
         }
-        ms.setFrequency(this.newFreq);
-        this.changeFreq = false;
-      }
-
-      // Apply an amplitude change only as the electron crosses its rest position.
-      if (this.changeAmplitude) {
-        const crossedRest =
-          (this.previousPosition.y - this.startPosition.y) * (this.position.y - this.startPosition.y) <= 0;
-        if (crossedRest) {
-          ms.setAmplitude(this.newAmplitude);
-          this.changeAmplitude = false;
-        }
+        ms.setAmplitude(this.newAmplitude);
+        this.changeAmplitude = false;
       }
     }
   }
@@ -135,38 +123,31 @@ export class Electron {
     }
   }
 
-  /** True if the field is zero everywhere between the source and the given x coordinate. */
-  public isFieldOff(x: number): boolean {
-    const limit = Math.min(this.accelerationHistory.length, Math.ceil(x));
-    for (let i = 0; i < limit; i++) {
-      const field = this.accelerationHistory[i];
-      if (field && (field.x !== 0 || field.y !== 0)) {
-        return false;
-      }
-    }
-    return true;
-  }
-
   public getAccelerationAt(x: number): number {
     const i = Math.min(Math.floor(x), this.accelerationHistory.length - 1);
     return this.accelerationHistory[i]?.y ?? 0;
   }
 
-  /** y position from history, indexed either by integer distance or by a 2-D sample point. */
-  public getPositionAt(x: number | Vector2): number {
-    if (typeof x !== "number") {
-      return this.getPositionAt(Math.floor(x.distance(this.position)));
-    }
-    const i = Math.min(Math.floor(x), this.positionHistory.length - 1);
-    return this.positionHistory[i]?.y ?? this.startPosition.y;
+  /** History slot for the signal now arriving at a point, measured from the rest position. */
+  private getHistoryIndexAt(location: Vector2): number {
+    return Math.min(Math.floor(location.distance(this.startPosition)), this.positionHistory.length - 1);
   }
 
-  public getMovementTypeAt(location: Vector2): MovementMode | undefined {
-    const x = Math.min(Math.floor(location.distance(this.position)), this.movementStrategyHistory.length - 1);
-    return this.movementStrategyHistory[x];
+  /** The source's y position when it emitted the signal now arriving at a point. */
+  public getPositionAt(location: Vector2): number {
+    return this.positionHistory[this.getHistoryIndexAt(location)]?.y ?? this.startPosition.y;
   }
 
-  /** Static (1/r²) electric field at a point. A fresh vector is returned each call. */
+  /** True if the signal now arriving at a point was emitted by an oscillation (not one held at zero). */
+  public isOscillationAt(location: Vector2): boolean {
+    const i = this.getHistoryIndexAt(location);
+    return this.movementStrategyHistory[i] === "oscillate" && (this.maxAccelerationHistory[i]?.y ?? 0) !== 0;
+  }
+
+  /**
+   * Static (1/r²) field at a point, as the force on a second electron: it points away from the
+   * source. The electric field is the opposite. A fresh vector is returned each call.
+   */
   public getStaticFieldAt(location: Vector2): Vector2 {
     const dx = location.x - this.position.x;
     const dy = location.y - this.position.y;
@@ -180,7 +161,9 @@ export class Electron {
   }
 
   /**
-   * Radiated (dynamic) field at a point, derived from the source's retarded acceleration.
+   * Radiated (dynamic) field at a point, derived from the source's retarded acceleration, as the
+   * force on a second electron. A charge q radiates E along −q·a⊥, so an electron's E points along
+   * +a⊥ and the force on another electron along −a⊥. (The original drew both reversed.)
    * "Hollywood here!" — the original computes from the electron's motion origin (startPosition),
    * not its current position, with an off-axis falloff factor (`dubsonFactor`). Carried verbatim.
    */
@@ -209,7 +192,7 @@ export class Electron {
     // Magnitude: retarded acceleration, reduced by sqrt of distance.
     const acceleration = this.getAccelerationAt(Math.floor(distanceFromSource));
     const distanceScaleFactor = Math.sqrt(distanceFromSource);
-    let scale = acceleration / distanceScaleFactor;
+    let scale = -acceleration / distanceScaleFactor;
 
     // Off-axis falloff.
     const dubsonFactor = Math.abs(location.x - this.startPosition.x) / distanceFromSource;
@@ -220,8 +203,7 @@ export class Electron {
 
   public setFrequency(frequency: number): void {
     if (this.movementStrategy.mode === "oscillate") {
-      this.changeFreq = true;
-      this.newFreq = frequency;
+      (this.movementStrategy as SinusoidalMovementStrategy).setFrequency(frequency);
     }
   }
 
@@ -232,24 +214,26 @@ export class Electron {
     }
   }
 
-  /** Drag handler: only honored while in manual mode. */
+  /**
+   * Drag handler: only honored while in manual mode. The electron moves at once, even while paused
+   * or between steps, and the next step records the accumulated motion in the history.
+   */
   public moveToNewPosition(newPosition: Vector2): void {
     if (this.movementStrategy.mode === "manual") {
-      (this.movementStrategy as ManualMovementStrategy).setPosition(newPosition);
+      this.setPosition(newPosition);
+      (this.movementStrategy as ManualMovementStrategy).setPosition(this.position);
     }
   }
 
   public setMovementStrategy(movementStrategy: MovementStrategy): void {
     if (this.movementStrategy !== movementStrategy) {
       // A queued oscillator edit must not survive a later mode change.
-      this.changeFreq = false;
       this.changeAmplitude = false;
     }
     this.movementStrategy = movementStrategy;
   }
 
   public reset(): void {
-    this.changeFreq = false;
     this.changeAmplitude = false;
     this.recordingHistory = true;
     this.velocity.setXY(0, 0);

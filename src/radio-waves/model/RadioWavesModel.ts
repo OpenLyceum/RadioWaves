@@ -68,7 +68,10 @@ export class RadioWavesModel implements TModel {
 
   public constructor(preferences: RadioWavesPreferencesModel) {
     this.preferences = preferences;
-    this.showPositionPlotsProperty.value = preferences.showPositionPlotsProperty.value;
+    // The preference sets the on-screen checkbox at once; the checkbox does not write back to it.
+    preferences.showPositionPlotsProperty.link((show) => {
+      this.showPositionPlotsProperty.value = show;
+    });
     const origin = Constants.SIMULATION_ORIGIN;
 
     this.transmittingAntenna = new Antenna(
@@ -84,7 +87,7 @@ export class RadioWavesModel implements TModel {
       new Vector2(receivingX, startY + Constants.RECEIVING_ANTENNA_BOTTOM_OFFSET),
     );
     this.receivingElectron = new EmfSensingElectron(
-      new Vector2(origin.x + Constants.RECEIVING_ELECTRON_X_OFFSET, startY),
+      new Vector2(receivingX, startY),
       this.receivingAntenna,
       this.transmittingElectron,
     );
@@ -136,7 +139,7 @@ export class RadioWavesModel implements TModel {
 
   private advanceOneFrame(): void {
     this.transmittingElectron.update(Constants.DT_PER_FRAME);
-    this.receivingElectron.update(Constants.DT_PER_FRAME);
+    this.receivingElectron.update();
     this.steppedEmitter.emit();
   }
 

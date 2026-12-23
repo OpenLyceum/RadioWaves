@@ -1,35 +1,46 @@
 /**
  * EmfSensingElectron.ts
  *
- * The receiving electron. Each fixed step it is first pinned back to its (constrained) rest
- * position with zero vertical velocity — exactly what the original achieved by inheriting a
- * held manual MovementStrategy — and then nudged by the field radiated from the source electron:
+ * The receiving electron, moved by the signal that reaches its antenna from the source electron:
  *
- *   - field hasn't arrived yet  → stays at rest
- *   - otherwise                 → mirrors the source's retarded position (scaled by 0.4)
+ *   - oscillation arriving → replays the source's retarded displacement, scaled and reversed.
+ *     The force on this electron is opposite to the source's retarded acceleration, and for a
+ *     sinusoid that gives a displacement opposite to the source's retarded displacement.
+ *   - anything else        → integrates the arriving force with a critically damped return to rest,
+ *     so a single pulse gives one smooth response and no field leaves the electron at rest.
  *
- * Ported from `models/electron/emf-sensing.js`. The 0.4 / ÷30 fudge factors are verbatim.
+ * Position and speed carry over when one kind of signal follows the other. Adapted from
+ * `models/electron/emf-sensing.js`; the 0.4 scale is the original's.
  */
 
+import { StringUnionProperty } from "scenerystack/axon";
 import { Vector2, Vector2Property } from "scenerystack/dot";
 import Constants from "../../RadioWavesConstants.js";
 import type { Antenna } from "./Antenna.js";
 import type { Electron } from "./Electron.js";
 
+/** What the receiver is doing: still, displaced by a pulse, or driven by an oscillation. */
+export type ReceiverResponse = "atRest" | "pulse" | "oscillation";
+
 export class EmfSensingElectron {
   public readonly positionProperty: Vector2Property;
   public readonly startPosition: Vector2;
+  public readonly responseProperty = new StringUnionProperty<ReceiverResponse>("atRest", {
+    validValues: ["atRest", "pulse", "oscillation"],
+  });
 
   private readonly positionConstraint: Antenna;
   private readonly sourceElectron: Electron;
 
-  private readonly location = new Vector2(0, 0); // reused field-sampling point
+  private speed = 0; // vertical, model units per step
+  // Gap between the electron and the replayed oscillation, closed over a few steps after it arrives.
+  private replayOffset = 0;
+  private wasReplaying = false;
 
   public constructor(position: Vector2, positionConstraint: Antenna, sourceElectron: Electron) {
     this.startPosition = position.copy();
     this.positionConstraint = positionConstraint;
     this.sourceElectron = sourceElectron;
-    this.location.set(position);
 
     const initial = position.copy();
     positionConstraint.constrainPosition(initial);
@@ -40,34 +51,59 @@ export class EmfSensingElectron {
     return this.positionProperty.value;
   }
 
-  public setPosition(value: Vector2): void {
-    const constrained = value.copy();
+  private setDisplacement(displacement: number): void {
+    const constrained = new Vector2(this.startPosition.x, this.startPosition.y + displacement);
     this.positionConstraint.constrainPosition(constrained);
     this.positionProperty.value = constrained;
   }
 
-  public update(_dt: number): void {
-    // Pin to the constrained rest position each frame; the EMF response below displaces from here.
-    this.setPosition(this.startPosition);
+  /** Advances one fixed step. Must run after the source electron has recorded its own step. */
+  public update(): void {
+    const previous = this.position.y - this.startPosition.y;
+    const replaying = this.sourceElectron.isOscillationAt(this.startPosition);
 
-    const pos = this.position;
-    const location = this.location;
-    const source = this.sourceElectron;
-
-    if (source.isFieldOff(pos.x)) {
-      // Field hasn't reached this antenna yet: stay at rest.
-      return;
+    if (replaying) {
+      const sourceDisplacement = this.sourceElectron.getPositionAt(this.startPosition) - this.startPosition.y;
+      const target = -Constants.EMF_SINUSOIDAL_SCALE * sourceDisplacement;
+      this.replayOffset = this.wasReplaying
+        ? this.replayOffset * Constants.EMF_TRANSITION_DECAY
+        : previous + this.speed - target;
+      this.setDisplacement(target + this.replayOffset);
+    } else {
+      const force = this.sourceElectron.getDynamicFieldAt(this.startPosition).y;
+      const rate = Constants.EMF_RETURN_RATE;
+      this.speed += Constants.EMF_FORCE_SCALE * force - rate * rate * previous - 2 * rate * this.speed;
+      this.setDisplacement(previous + this.speed);
     }
+    this.wasReplaying = replaying;
 
-    // Mirror the source's retarded displacement, scaled down (works for both oscillate and manual).
-    const dy = (source.getPositionAt(location) - this.startPosition.y) * Constants.EMF_SINUSOIDAL_SCALE;
-    location.setXY(location.x, this.startPosition.y + dy);
+    // Take the speed from the constrained position, so the end of the rod stops the electron.
+    const displacement = this.position.y - this.startPosition.y;
+    this.speed = displacement - previous;
+    this.updateResponse(displacement, replaying);
+  }
 
-    this.setPosition(location);
+  private updateResponse(displacement: number, replaying: boolean): void {
+    if (replaying) {
+      this.responseProperty.value = "oscillation";
+    } else if (
+      this.responseProperty.value === "oscillation" ||
+      Math.abs(displacement) >= Constants.EMF_MOVING_DISPLACEMENT
+    ) {
+      this.responseProperty.value = "pulse";
+    } else if (
+      Math.abs(displacement) < Constants.EMF_REST_DISPLACEMENT &&
+      Math.abs(this.speed) < Constants.EMF_REST_SPEED
+    ) {
+      this.responseProperty.value = "atRest";
+    }
   }
 
   public reset(): void {
-    this.location.set(this.startPosition);
-    this.setPosition(this.startPosition);
+    this.speed = 0;
+    this.replayOffset = 0;
+    this.wasReplaying = false;
+    this.setDisplacement(0);
+    this.responseProperty.reset();
   }
 }

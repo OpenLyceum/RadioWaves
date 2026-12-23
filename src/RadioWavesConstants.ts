@@ -1,10 +1,9 @@
 /**
  * RadioWavesConstants.ts
  *
- * Tunable model constants, ported from the original sim's `constants.js` so the physics and
- * geometry behave identically. Lengths are in the original's arbitrary model units; the
- * model-view transform scales them to view pixels. (Electron-internal field tuning — the
- * B / static-field / history-length fudge factors — lives in Electron.ts, mirroring the source.)
+ * Tunable model constants, ported from the original sim's `constants.js` so the timing and
+ * geometry match it (the receiver's response is retuned). Lengths are in the original's arbitrary
+ * model units; the model-view transform scales them to view pixels.
  */
 
 import { Bounds2, Range, Vector2 } from "scenerystack/dot";
@@ -26,7 +25,7 @@ const RadioWavesConstants = {
   // ── World geometry ────────────────────────────────────────────────────────
   SIMULATION_BOUNDS: new Bounds2(0, 0, 1000, 700),
   SIMULATION_ORIGIN: new Vector2(108, 345),
-  RECEIVING_X_OFFSET: 625, // receiving antenna sits this far to the right of the origin
+  RECEIVING_X_OFFSET: 625, // receiving antenna and its electron sit this far right of the origin
 
   // ── Oscillator controls ───────────────────────────────────────────────────
   FREQUENCY_RANGE: new Range(0, 200),
@@ -40,7 +39,6 @@ const RadioWavesConstants = {
   TRANSMITTING_ANTENNA_BOTTOM_OFFSET: 250, // how far it drops below the origin
   RECEIVING_ANTENNA_TOP_OFFSET: 50, // rod extent above the electron rest height
   RECEIVING_ANTENNA_BOTTOM_OFFSET: 75, // rod extent below the electron rest height
-  RECEIVING_ELECTRON_X_OFFSET: 680, // receiving electron's initial x, right of the origin
 
   // ── Field model tuning (from electron.js) ──────────────────────────────────
   RETARDED_FIELD_LENGTH: 2000, // length of the position/acceleration history buffers
@@ -52,8 +50,14 @@ const RadioWavesConstants = {
   MANUAL_MEDIAN_WINDOW: 3, // median-filter window for the velocity history
   MANUAL_MAX_ACCELERATION: 0.1, // assumed peak acceleration while dragging
 
-  // ── EMF-sensing receiver fudge factors (from emf-sensing.js) ────────────────
-  EMF_SINUSOIDAL_SCALE: 0.4, // receiver displacement ÷ source's retarded displacement
+  // ── EMF-sensing receiver tuning ─────────────────────────────────────────────
+  EMF_SINUSOIDAL_SCALE: 0.4, // receiver amplitude ÷ source amplitude while oscillating
+  EMF_FORCE_SCALE: 0.01, // receiver acceleration (units/step²) per unit of displayed force
+  EMF_RETURN_RATE: 0.03, // natural rate (1/step) of the critically damped return to rest
+  EMF_TRANSITION_DECAY: 0.9, // fraction of an arrival mismatch left after each step
+  EMF_MOVING_DISPLACEMENT: 1, // displacement at which the receiver counts as responding
+  EMF_REST_DISPLACEMENT: 0.5, // it counts as at rest again below this displacement…
+  EMF_REST_SPEED: 0.02, // …and below this speed (units/step)
 } as const;
 
 RadioWavesNamespace.register("RadioWavesConstants", RadioWavesConstants);

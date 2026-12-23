@@ -123,7 +123,10 @@ export class ManualMovementStrategy implements MovementStrategy {
   }
 }
 
-/** Drives the electron with y(t) = startY + amplitude·sin(2π·f·t). */
+/**
+ * Drives the electron with y = startY + amplitude·sin(phase). The phase advances by 2π·f·dt, so a
+ * frequency change is always continuous, and at zero frequency the electron holds its position.
+ */
 export class SinusoidalMovementStrategy implements MovementStrategy {
   public readonly mode = "oscillate";
 
@@ -131,7 +134,7 @@ export class SinusoidalMovementStrategy implements MovementStrategy {
   private frequency: number;
   private amplitude: number;
   private omega: number;
-  private runningTime = 0;
+  private phase = 0;
   private readonly velocity = new Vector2(0, 0);
   private readonly nextPosition = new Vector2(0, 0);
 
@@ -143,8 +146,10 @@ export class SinusoidalMovementStrategy implements MovementStrategy {
   }
 
   public update(dt: number): void {
-    this.runningTime += dt;
-    this.electron.setPosition(this.getNextPosition(this.electron.startPosition, this.runningTime));
+    this.phase += this.omega * dt;
+    const start = this.electron.startPosition;
+    this.nextPosition.setXY(start.x, start.y + this.amplitude * Math.sin(this.phase));
+    this.electron.setPosition(this.nextPosition);
   }
 
   private computeOmega(): number {
@@ -152,38 +157,28 @@ export class SinusoidalMovementStrategy implements MovementStrategy {
   }
 
   public getVelocity(): Vector2 {
-    this.velocity.y = this.amplitude * this.omega * Math.cos(this.omega * this.runningTime);
+    this.velocity.y = this.amplitude * this.omega * Math.cos(this.phase);
     return this.velocity;
   }
 
   public getAcceleration(): number {
-    return -this.amplitude * this.omega * this.omega * Math.sin(this.omega * this.runningTime);
+    return -this.amplitude * this.omega * this.omega * Math.sin(this.phase);
   }
 
   public getMaxAcceleration(): number {
     return -this.amplitude * this.omega * this.omega;
   }
 
-  private getNextPosition(position: Vector2, t: number): Vector2 {
-    const newY = this.valueAtTime(this.frequency, this.amplitude, t);
-    this.nextPosition.setXY(position.x, position.y + newY);
-    return this.nextPosition;
+  public getPhase(): number {
+    return this.phase;
   }
 
-  private valueAtTime(frequency: number, maxAmplitude: number, time: number): number {
-    return frequency === 0 ? 0 : Math.sin(frequency * time * Math.PI * 2) * maxAmplitude;
+  public setPhase(phase: number): void {
+    this.phase = phase;
   }
 
-  public getRunningTime(): number {
-    return this.runningTime;
-  }
-
-  public setRunningTime(runningTime: number): void {
-    this.runningTime = runningTime;
-  }
-
-  public getFrequency(): number {
-    return this.frequency;
+  public getAmplitude(): number {
+    return this.amplitude;
   }
 
   public setFrequency(frequency: number): void {
@@ -199,7 +194,7 @@ export class SinusoidalMovementStrategy implements MovementStrategy {
     this.frequency = frequency;
     this.amplitude = amplitude;
     this.omega = this.computeOmega();
-    this.runningTime = 0;
+    this.phase = 0;
     this.velocity.setXY(0, 0);
   }
 }

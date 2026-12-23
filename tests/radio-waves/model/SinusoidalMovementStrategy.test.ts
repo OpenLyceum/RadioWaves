@@ -29,16 +29,16 @@ describe("SinusoidalMovementStrategy", () => {
     expect(strategy.getVelocity().y).toBe(0);
   });
 
-  it("reset clears running time and oscillation offset", () => {
+  it("reset clears the phase and oscillation offset", () => {
     const electron = new Electron(start.copy());
     electron.recordingHistory = false;
     const strategy = new SinusoidalMovementStrategy(electron, frequency, amplitude);
 
     strategy.update(1);
-    expect(strategy.getRunningTime()).toBeGreaterThan(0);
+    expect(strategy.getPhase()).toBeGreaterThan(0);
 
     strategy.reset(frequency, amplitude);
-    expect(strategy.getRunningTime()).toBeCloseTo(0, 6);
+    expect(strategy.getPhase()).toBeCloseTo(0, 6);
 
     strategy.update(0);
     expect(electron.position.y).toBeCloseTo(start.y, 6);
@@ -62,13 +62,13 @@ describe("sinusoidal kinematics", () => {
     const strategy = new SinusoidalMovementStrategy(electron, 0.7, amplitude);
     const time = 0.13;
     const epsilon = 1e-6;
-    strategy.setRunningTime(time - epsilon);
+    strategy.setPhase(2 * Math.PI * 0.7 * (time - epsilon));
     strategy.update(0);
     const before = electron.position.y;
-    strategy.setRunningTime(time + epsilon);
+    strategy.setPhase(2 * Math.PI * 0.7 * (time + epsilon));
     strategy.update(0);
     const after = electron.position.y;
-    strategy.setRunningTime(time);
+    strategy.setPhase(2 * Math.PI * 0.7 * time);
     expect(strategy.getVelocity().y).toBeCloseTo((after - before) / (2 * epsilon), 5);
   });
 });
