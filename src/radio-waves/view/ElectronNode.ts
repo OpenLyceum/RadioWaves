@@ -11,6 +11,7 @@ import type { Vector2 } from "scenerystack/dot";
 import { Shape } from "scenerystack/kite";
 import type { ModelViewTransform2 } from "scenerystack/phetcommon";
 import { Circle, Node, RichDragListener } from "scenerystack/scenery";
+import { Utterance } from "scenerystack/utterance-queue";
 import { StringManager } from "../../i18n/StringManager.js";
 import RadioWavesColors from "../../RadioWavesColors.js";
 
@@ -19,7 +20,10 @@ const STROKE_WIDTH = 1.5;
 
 type ElectronNodeOptions = {
   onDragStart?: () => void;
+  /** Receives the requested position; the model clamps it to the antenna. */
   onDrag?: (modelPoint: Vector2) => void;
+  /** Supplies the accessible response spoken when a drag ends. */
+  getDragEndResponse?: () => string;
 };
 
 export class ElectronNode extends Node {
@@ -57,21 +61,30 @@ export class ElectronNode extends Node {
 
     if (options.onDrag) {
       const onDrag = options.onDrag;
-      const onDragStart = options.onDragStart;
-      // Custom mapping via onDrag (not a free 1:1 positionProperty write); Rich still
-      // covers pointer + keyboard with model-space deltas from the transform.
+      const { onDragStart, getDragEndResponse } = options;
+      const dragEndUtterance = new Utterance();
+      // Custom mapping via onDrag (not a free 1:1 positionProperty write). The pointer uses the
+      // absolute model point, which keeps the grab offset and so does not drift at the rod ends.
+      // The keyboard has no such point, so it steps from the current position.
       this.addInputListener(
         new RichDragListener({
           transform: modelViewTransform,
           start: () => {
             onDragStart?.();
           },
-          drag: (_event, listener) => {
-            const current = positionProperty.value;
-            onDrag(current.plusXY(listener.modelDelta.x, listener.modelDelta.y));
+          end: () => {
+            if (getDragEndResponse) {
+              dragEndUtterance.alert = getDragEndResponse();
+              this.addAccessibleObjectResponse(dragEndUtterance);
+            }
           },
-          dragListenerOptions: {},
+          dragListenerOptions: {
+            drag: (_event, listener) => onDrag(listener.modelPoint),
+          },
           keyboardDragListenerOptions: {
+            drag: (_event, listener) => {
+              onDrag(positionProperty.value.plusXY(listener.modelDelta.x, listener.modelDelta.y));
+            },
             dragSpeed: 100,
             shiftDragSpeed: 40,
             keyboardDragDirection: "upDown",

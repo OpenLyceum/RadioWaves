@@ -47,11 +47,32 @@
   "a11y": {
     "radioWaves": {
       "screenSummary": {
-        "playArea": "La zone de jeu montre une antenne émettrice dont l'électron oscille, rayonnant une onde électromagnétique vers une antenne réceptrice. Le champ est visualisé entre elles, avec des tracés d'oscilloscope du mouvement de chaque électron.",
+        "playArea": "La zone de jeu montre une antenne émettrice et une antenne réceptrice, contenant chacune un électron. Déplacer l'électron émetteur à la main, ou le laisser osciller, envoie une onde électromagnétique vers l'antenne réceptrice, où le second électron réagit. Le champ peut être tracé entre les antennes, et des graphiques facultatifs montrent la position de chaque électron au cours du temps.",
         "controlArea": "Les commandes déplacent l'électron émetteur manuellement ou le font osciller à une fréquence et une amplitude choisies, sélectionnent le mode d'affichage du champ et ce qu'il représente, affichent les tracés de position des électrons, et lisent ou mettent en pause la simulation. Un bouton Tout réinitialiser ramène la simulation à son état initial.",
         "interactionHint": "Faites osciller l'électron émetteur et observez l'onde électromagnétique se propager vers l'antenne réceptrice."
       },
-      "currentDetails": "L'émetteur est réglé à la fréquence {{frequency}} et à l'amplitude {{amplitude}}.",
+      "currentDetails": "{{playState}} {{transmitter}} {{receiver}} {{field}}",
+      "details": {
+        "playing": "La simulation est en cours.",
+        "paused": "La simulation est en pause.",
+        "transmitterManual": "L'électron émetteur est en mode manuel, {{position}}.",
+        "transmitterOscillating": "L'électron émetteur oscille à la fréquence {{frequency}} et à l'amplitude {{amplitude}}.",
+        "transmitterPosition": "L'électron émetteur est {{position}}.",
+        "receiverPulse": "L'électron récepteur réagit à l'onde, {{position}}.",
+        "receiverOscillating": "L'électron récepteur oscille avec l'onde qui arrive.",
+        "receiverPosition": "L'électron récepteur est {{position}}.",
+        "fieldHidden": "L'affichage du champ est désactivé.",
+        "fieldShown": "Champ affiché : {{displayed}}. Affichage du champ : {{display}}. Sens du champ : {{sense}}."
+      },
+      "positions": {
+        "atRest": "à sa position de repos",
+        "above": "au-dessus de sa position de repos",
+        "below": "au-dessous de sa position de repos",
+        "top": "en haut de son antenne",
+        "bottom": "en bas de son antenne",
+        "aboveBy": "à {{distance}} unités au-dessus de sa position de repos",
+        "belowBy": "à {{distance}} unités au-dessous de sa position de repos"
+      },
       "controls": {
         "transmitterElectronName": "Électron émetteur",
         "transmitterElectronHelp": "Faites glisser vers le haut ou le bas pour déplacer l'électron émetteur à la main.",
@@ -75,7 +96,9 @@
         "plotsShown": "Graphiques de position des électrons affichés.",
         "plotsHidden": "Graphiques de position des électrons masqués.",
         "fieldRadiated": "Affichage du champ électromagnétique rayonné.",
-        "fieldStatic": "Affichage du champ électrique statique en vue champ complet."
+        "fieldStatic": "Affichage du champ électrique statique en vue champ complet.",
+        "electronMoved": "Électron {{position}}.",
+        "waveArrived": "L'onde atteint l'antenne réceptrice et son électron se met à bouger."
       }
     }
   },

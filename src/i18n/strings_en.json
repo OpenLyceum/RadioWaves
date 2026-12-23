@@ -47,11 +47,32 @@
   "a11y": {
     "radioWaves": {
       "screenSummary": {
-        "playArea": "The play area shows a transmitting antenna whose electron oscillates, radiating an electromagnetic wave toward a receiving antenna. The field is visualized between them, with oscilloscope plots of each electron's motion.",
+        "playArea": "The play area shows a transmitting antenna and a receiving antenna, each holding one electron. Moving the transmitter electron by hand, or letting it oscillate, sends an electromagnetic wave toward the receiving antenna, where the second electron responds. The field can be drawn between the antennas, and optional plots show each electron's position over time.",
         "controlArea": "The controls move the transmitter electron manually or oscillate it at a chosen frequency and amplitude, select the field display mode and what the field represents, show the electron-position plots, and play or pause the simulation. A Reset All button returns the simulation to its starting state.",
         "interactionHint": "Oscillate the transmitter electron and watch the electromagnetic wave travel to the receiving antenna."
       },
-      "currentDetails": "The transmitter is set to frequency {{frequency}} and amplitude {{amplitude}}.",
+      "currentDetails": "{{playState}} {{transmitter}} {{receiver}} {{field}}",
+      "details": {
+        "playing": "The simulation is playing.",
+        "paused": "The simulation is paused.",
+        "transmitterManual": "The transmitter electron is under manual control, {{position}}.",
+        "transmitterOscillating": "The transmitter electron oscillates at frequency {{frequency}} and amplitude {{amplitude}}.",
+        "transmitterPosition": "The transmitter electron is {{position}}.",
+        "receiverPulse": "The receiver electron is responding to the wave, {{position}}.",
+        "receiverOscillating": "The receiver electron oscillates with the arriving wave.",
+        "receiverPosition": "The receiver electron is {{position}}.",
+        "fieldHidden": "The field display is off.",
+        "fieldShown": "Field displayed: {{displayed}}. Field display: {{display}}. Field sense: {{sense}}."
+      },
+      "positions": {
+        "atRest": "at its rest position",
+        "above": "above its rest position",
+        "below": "below its rest position",
+        "top": "at the top of its antenna",
+        "bottom": "at the bottom of its antenna",
+        "aboveBy": "{{distance}} units above its rest position",
+        "belowBy": "{{distance}} units below its rest position"
+      },
       "controls": {
         "transmitterElectronName": "Transmitter electron",
         "transmitterElectronHelp": "Drag up or down to move the transmitting electron by hand.",
@@ -75,7 +96,9 @@
         "plotsShown": "Electron position plots shown.",
         "plotsHidden": "Electron position plots hidden.",
         "fieldRadiated": "Showing radiated electromagnetic field.",
-        "fieldStatic": "Showing static electric field in full field view."
+        "fieldStatic": "Showing static electric field in full field view.",
+        "electronMoved": "Electron {{position}}.",
+        "waveArrived": "The wave reaches the receiving antenna and its electron starts to move."
       }
     }
   },

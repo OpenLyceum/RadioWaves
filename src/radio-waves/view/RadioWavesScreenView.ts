@@ -26,6 +26,7 @@ import type { RadioWavesModel } from "../model/RadioWavesModel.js";
 import { AntennaNode } from "./AntennaNode.js";
 import { BackgroundSceneNode } from "./BackgroundSceneNode.js";
 import { ElectronNode } from "./ElectronNode.js";
+import { getElectronMovedResponse } from "./ElectronPositionDescriber.js";
 import { ElectronPositionPlotNode } from "./ElectronPositionPlotNode.js";
 import { FieldControlPanel } from "./FieldControlPanel.js";
 import { FieldLatticeNode } from "./FieldLatticeNode.js";
@@ -91,13 +92,20 @@ export class RadioWavesScreenView extends ScreenView {
       onDrag: (modelPoint) => {
         model.transmittingElectron.moveToNewPosition(modelPoint);
       },
+      getDragEndResponse: () =>
+        getElectronMovedResponse(
+          model.transmittingElectron.position.y,
+          model.transmittingElectron.startPosition.y,
+          model.transmittingAntenna,
+        ),
     });
     const receivingElectronNode = new ElectronNode(model.receivingElectron.positionProperty, modelViewTransform);
 
     // ── Toggleable position plots ─────────────────────────────────────────────
     const plotStrings = StringManager.getInstance().getPlotStrings();
     const restY = model.transmittingElectron.startPosition.y;
-    const halfRange = (model.transmittingAntenna.maxY - model.transmittingAntenna.minY) / 2;
+    // Rest is not at the rod's center, so the scale covers the longer side. Both plots share it.
+    const halfRange = Math.max(model.transmittingAntenna.maxY - restY, restY - model.transmittingAntenna.minY);
 
     const transmitterPlot = new ElectronPositionPlotNode(
       model.transmittingElectron.positionProperty,
@@ -242,6 +250,13 @@ export class RadioWavesScreenView extends ScreenView {
           ? a11y.responses.fieldRadiatedStringProperty
           : a11y.responses.fieldStaticStringProperty;
       this.addAccessibleContextResponse(fieldDisplayedUtterance);
+    });
+
+    const waveArrivedUtterance = new Utterance({ alert: a11y.responses.waveArrivedStringProperty });
+    model.receivingElectron.responseProperty.lazyLink((response, previousResponse) => {
+      if (previousResponse === "atRest" && response !== "atRest") {
+        this.addAccessibleContextResponse(waveArrivedUtterance);
+      }
     });
 
     // ── Frame wiring ──────────────────────────────────────────────────────────

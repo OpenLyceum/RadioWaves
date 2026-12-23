@@ -58,14 +58,13 @@ export class FieldLatticeNode extends CanvasNode {
     this.minXModel = modelViewTransform.viewToModelX(canvasBounds.minX);
     this.maxXModel = modelViewTransform.viewToModelX(canvasBounds.maxX);
 
-    const lo = this.minXModel - SPACING;
-    const hi = this.maxXModel + SPACING;
+    // Stop at the scene edges: a CanvasNode is not clipped to its canvasBounds.
     this.leftXs.push(originX - ORIGIN_SENTINEL_OFFSET);
-    for (let x = originX - FIRST_ARROW_OFFSET; x >= lo; x -= SPACING) {
+    for (let x = originX - FIRST_ARROW_OFFSET; x >= this.minXModel; x -= SPACING) {
       this.leftXs.push(x);
     }
     this.rightXs.push(originX + ORIGIN_SENTINEL_OFFSET);
-    for (let x = originX + FIRST_ARROW_OFFSET; x < hi; x += SPACING) {
+    for (let x = originX + FIRST_ARROW_OFFSET; x <= this.maxXModel; x += SPACING) {
       this.rightXs.push(x);
     }
 

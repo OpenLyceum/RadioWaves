@@ -47,11 +47,32 @@
   "a11y": {
     "radioWaves": {
       "screenSummary": {
-        "playArea": "El área de juego muestra una antena transmisora cuyo electrón oscila, irradiando una onda electromagnética hacia una antena receptora. El campo se visualiza entre ellas, con gráficas de osciloscopio del movimiento de cada electrón.",
+        "playArea": "El área de juego muestra una antena transmisora y una antena receptora, cada una con un electrón. Mover el electrón transmisor a mano, o dejarlo oscilar, envía una onda electromagnética hacia la antena receptora, donde el segundo electrón responde. El campo puede dibujarse entre las antenas, y unas gráficas opcionales muestran la posición de cada electrón a lo largo del tiempo.",
         "controlArea": "Los controles mueven el electrón transmisor manualmente o lo hacen oscilar a una frecuencia y amplitud elegidas, seleccionan el modo de visualización del campo y lo que representa, muestran las gráficas de posición de los electrones, y reproducen o pausan la simulación. Un botón Restablecer todo devuelve la simulación a su estado inicial.",
         "interactionHint": "Haz oscilar el electrón transmisor y observa cómo la onda electromagnética viaja hacia la antena receptora."
       },
-      "currentDetails": "El transmisor está ajustado a la frecuencia {{frequency}} y la amplitud {{amplitude}}.",
+      "currentDetails": "{{playState}} {{transmitter}} {{receiver}} {{field}}",
+      "details": {
+        "playing": "La simulación está en marcha.",
+        "paused": "La simulación está en pausa.",
+        "transmitterManual": "El electrón transmisor está en control manual, {{position}}.",
+        "transmitterOscillating": "El electrón transmisor oscila con frecuencia {{frequency}} y amplitud {{amplitude}}.",
+        "transmitterPosition": "El electrón transmisor está {{position}}.",
+        "receiverPulse": "El electrón receptor responde a la onda, {{position}}.",
+        "receiverOscillating": "El electrón receptor oscila con la onda que llega.",
+        "receiverPosition": "El electrón receptor está {{position}}.",
+        "fieldHidden": "La visualización del campo está desactivada.",
+        "fieldShown": "Campo mostrado: {{displayed}}. Visualización del campo: {{display}}. Sentido del campo: {{sense}}."
+      },
+      "positions": {
+        "atRest": "en su posición de reposo",
+        "above": "por encima de su posición de reposo",
+        "below": "por debajo de su posición de reposo",
+        "top": "en la parte superior de su antena",
+        "bottom": "en la parte inferior de su antena",
+        "aboveBy": "{{distance}} unidades por encima de su posición de reposo",
+        "belowBy": "{{distance}} unidades por debajo de su posición de reposo"
+      },
       "controls": {
         "transmitterElectronName": "Electrón transmisor",
         "transmitterElectronHelp": "Arrastra hacia arriba o abajo para mover el electrón transmisor a mano.",
@@ -75,7 +96,9 @@
         "plotsShown": "Gráficos de posición de los electrones mostrados.",
         "plotsHidden": "Gráficos de posición de los electrones ocultos.",
         "fieldRadiated": "Mostrando el campo electromagnético radiado.",
-        "fieldStatic": "Mostrando el campo eléctrico estático en vista de campo completo."
+        "fieldStatic": "Mostrando el campo eléctrico estático en vista de campo completo.",
+        "electronMoved": "Electrón {{position}}.",
+        "waveArrived": "La onda llega a la antena receptora y su electrón empieza a moverse."
       }
     }
   },

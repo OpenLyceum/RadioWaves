@@ -9,6 +9,7 @@
 
 import type { ReadOnlyProperty } from "scenerystack";
 import { Bounds2, type Vector2 } from "scenerystack/dot";
+import { Shape } from "scenerystack/kite";
 import { CanvasNode, Node, Rectangle, Text } from "scenerystack/scenery";
 import { PhetFont } from "scenerystack/scenery-phet";
 import RadioWavesColors from "../../RadioWavesColors.js";
@@ -102,6 +103,7 @@ class PlotTraceNode extends CanvasNode {
 
   public constructor(positionProperty: ReadOnlyProperty<Vector2>, restY: number, halfRange: number) {
     super({ canvasBounds: new Bounds2(0, 0, PLOT_WIDTH, PLOT_HEIGHT) });
+    this.clipArea = Shape.rect(0, 0, PLOT_WIDTH, PLOT_HEIGHT);
     this.positionProperty = positionProperty;
     this.restY = restY;
     // Map a displacement of ±halfRange to ±half the plot height.

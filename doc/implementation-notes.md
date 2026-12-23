@@ -1,6 +1,6 @@
 # Radio Waves — Implementation Notes
 
-The [model](model.md) distinguishes the displayed fields from the receiver's position replay.
+The [model](model.md) describes the displayed fields and the receiver's response.
 
 ## Architecture
 
@@ -20,22 +20,26 @@ clock. `Electron` records the driven source. `EmfSensingElectron` reads that his
   each older value to an index six places higher. It repeats the new position in
   the front six slots and interpolates scaled acceleration toward the previous front.
   Dynamic sampling clamps the index at the far end and rejects the exact rest origin.
-- During oscillation, pending frequency and amplitude edits apply after recording.
-  A nonzero new frequency rescales running time to preserve phase. Amplitude waits
-  for a rest crossing. Switching strategies drops pending edits. Returning to manual
+- `SinusoidalMovementStrategy` accumulates phase, so a frequency edit applies at once
+  and is continuous, including to and from zero. An amplitude edit stays pending until a
+  rest crossing. When the old amplitude is zero every step looks like a crossing, so the
+  phase restarts at zero. Switching strategies drops a pending edit. Returning to manual
   seeds the target with the current position.
+- `moveToNewPosition` clamps a drag to the rod and sets the displayed position at once, as
+  well as the manual target, so moves that arrive between steps or while paused add up.
+  The history still records one sample per step, so a paused drag radiates on the next step.
 - `?showPositionPlots=true` changes the default from false. The model copies the
-  preference at construction and reset. The on-screen checkbox controls current
-  visibility independently.
+  preference at construction, whenever it changes and on reset. The on-screen checkbox
+  controls current visibility and does not write back to the preference.
 
 ## Sampling and drawing
 
-The receiving rod is 625 units right of the source. The receiver's original sampling
-point is 680 units right. `Antenna.constrainPosition` clamps a copy for display.
-`getPositionAt(location)` uses the distance from the retained sampling point to
-the **current** transmitter, while `getDynamicFieldAt` measures from its **rest**
-position. `isFieldOff` scans a prefix of acceleration history using the constrained
-receiver's absolute x coordinate. These are three different lookups.
+The receiving rod and its electron are 625 units right of the source. `getPositionAt`,
+`isOscillationAt` and `getDynamicFieldAt` all index the history by distance from the
+transmitter's **rest** position, so the receiver stays in step with the wave drawn at its
+antenna. `EmfSensingElectron` replays the source when `isOscillationAt` is true and
+otherwise integrates `getDynamicFieldAt`. Both field methods return the **force on an
+electron**, and the view negates it for the electric field.
 
 `FieldControlPanel` selects and locks Full Field for Static. Returning to Radiated
 unlocks the group. `drawCurveSide` plots signed magnitude, while the arrow routines
@@ -45,13 +49,21 @@ and display changes, while propagation continues on every model step.
 ## Accessibility
 
 Starting a drag selects Manual. The transmitter's keyboard drag is vertical, with
-Shift for slower motion. The view announces field-mode changes and plot visibility.
+Shift for slower motion. The view announces field-mode changes, plot visibility, the
+electron's position when a drag ends, and a signal reaching the receiver at rest
+(`EmfSensingElectron.responseProperty`). The current details combine play state,
+transmitter, receiver and field settings. `ElectronPositionDescriber` words the positions
+by region, so the details do not change on every step.
 
 ## Testing
 
+`tests/radio-waves/model/Electron.test.ts` checks dragging, field direction, travel time,
+falloff and slider changes. `EmfSensingElectron.test.ts` checks the receiver's pulse and
+oscillation responses, and `tests/radio-waves/view/descriptions.test.ts` the live details.
 `tests/radio-waves/model/SinusoidalMovementStrategy.test.ts` checks quarter and full
 periods, velocity scaling and reset. `tests/radio-waves/model/RadioWavesModel.test.ts`
-checks switching modes with pending edits and starting with current controls.
+checks switching modes with pending edits, starting with current controls, reset and the
+position-plot preference.
 For a visual regression, send one manual pulse, hold the source still and reveal
 the plots. Compare the outgoing display with the delayed trace, then toggle the
 arrow sense without changing the motion.
