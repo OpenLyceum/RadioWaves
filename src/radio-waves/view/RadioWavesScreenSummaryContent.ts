@@ -30,7 +30,7 @@ export class RadioWavesScreenSummaryContent extends ScreenSummaryContent {
   }
 }
 
-/** The live details paragraph. */
+/** The live details paragraph.  @internal Exported for unit tests; not part of the application API. */
 export function createCurrentDetailsProperty(model: RadioWavesModel): TReadOnlyProperty<string> {
   const a11y = StringManager.getInstance().getRadioWavesA11yStrings();
   const playStateProperty = new DerivedProperty(
